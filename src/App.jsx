@@ -12,34 +12,18 @@ import { useEffect } from "react";
 import { auth } from "./Firebase";
 
 export const App = () => {
-  {
-    /*const navigate = useNavigate();
-  {
-    useEffect(() => {
-      onAuthStateChanged(auth, async (user) => {
-        if (user) {
-          console.log("Logged In");
-          navigate("/");
-        } else {
-          console.log("Logged Out");
-          navigate("/login");
-        }
-      });
-    }, []);
-  }*/
-  }
   const router = createBrowserRouter([
     {
       path: "/",
       element: <AppLayout />,
       children: [
         {
-          path: "/",
+          path: "home",
           element: <Home />,
         },
 
         {
-          path: "login",
+          path: "/",
           element: <Login />,
         },
 

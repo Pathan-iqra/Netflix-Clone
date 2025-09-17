@@ -1,6 +1,7 @@
 import logo from "../../assets/logo.png";
 import { useState } from "react";
 import { login, signup } from "../../Firebase";
+import { useNavigate } from "react-router-dom";
 
 export const Login = () => {
   const [signState, setSignState] = useState("Sign In");
@@ -8,12 +9,21 @@ export const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  const navigate = useNavigate();
+
   const user_auth = async (event) => {
     event.preventDefault();
-    if (signState === "Sign In") {
-      await login(email, password);
-    } else {
-      await signup(name, email, password);
+    try {
+      if (signState === "Sign In") {
+        await login(email, password);
+      } else {
+        await signup(name, email, password);
+      }
+      // ✅ redirect after successful login/signup
+      navigate("/home");
+    } catch (err) {
+      console.error("Authentication error:", err.message);
+      alert("Failed to login. Please check your credentials.");
     }
   };
 
@@ -28,7 +38,7 @@ export const Login = () => {
       <img src={logo} className="w-40" alt="logo" />
       <div className="w-full max-w-[450px] bg-black/75 rounded-md p-12 mx-auto">
         <h1 className="text-[32px] font-medium mb-7">{signState}</h1>
-        <form>
+        <form onSubmit={user_auth}>
           {signState === "Sign Up" && (
             <input
               value={name}
@@ -54,7 +64,6 @@ export const Login = () => {
             className="w-full h-[50px] bg-[#333] text-white my-3 rounded-md px-5 py-4 text-[16px] font-medium outline-none border-none placeholder:font-medium"
           />
           <button
-            onClick={user_auth}
             type="submit"
             className="w-full py-4 bg-[#e50914] text-white rounded-md text-[16px] font-medium mt-5 cursor-pointer"
           >
